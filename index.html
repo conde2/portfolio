@@ -1,442 +1,769 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Joao Pasqualini Costa — Senior Game Developer</title>
+  <title>Joao Pasqualini Costa · Senior Backend &amp; Platform Engineer</title>
   <meta name="description"
-    content="Senior Game Developer & AI Software Engineer specializing in C++/Lua game backends, real-time networking, and tooling. Worked on Ravendawn, RavenQuest, Grand Line Adventures, and The Last Magic." />
+    content="Senior backend and platform engineer: distributed systems, APIs and integrations, incident analysis, observability and AI agent workflows. Live MMORPG servers, Quote Feed, Puribo, ZPiano and The Last Magic." />
   <meta name="author" content="Joao Pasqualini Costa" />
-  <meta name="theme-color" content="#0b0f1a" />
+  <meta name="theme-color" content="#0a0c10" />
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
-  <link rel="alternate icon" href="favicon.svg" />
 
-  <!-- Open Graph -->
-  <meta property="og:title" content="Joao Pasqualini Costa — Senior Game Developer" />
+  <meta property="og:title" content="Joao Pasqualini Costa · Senior Backend &amp; Platform Engineer" />
   <meta property="og:description"
-    content="C++/Lua game backends, real-time networking & developer tooling. Builder of MMORPG worlds." />
+    content="Distributed systems, observability and AI agent workflows. From live MMORPG servers to apps on Google Play." />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="assets/games/thelastmagic/game-preview.png" />
+  <meta property="og:url" content="https://conde2.github.io/portfolio/" />
+  <meta property="og:image" content="https://conde2.github.io/portfolio/assets/games/thelastmagic/game-preview.png" />
+
+  <script>
+    // Theme before first paint: a remembered choice wins, else the OS preference, else dark.
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var light = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = saved || (light ? 'light' : 'dark');
+      } catch (e) { }
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Press+Start+2P&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 
 <body>
-  <!-- ===== NAV ===== -->
+  <!-- ================= NAV ================= -->
   <header class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="#top" class="nav__brand">
+    <div class="container nav__inner">
+      <a href="#top" class="nav__brand" aria-label="Joao Pasqualini Costa, back to top">
         <span class="nav__mark">JC</span>
-        <span class="nav__name">Joao Pasqualini Costa</span>
+        <span>Joao Pasqualini Costa</span>
       </a>
-      <nav class="nav__links" aria-label="Primary">
+      <nav class="nav__links" id="navLinks" aria-label="Primary">
+        <a href="#products">Products</a>
         <a href="#games">Games</a>
-        <a href="#stack">Stack</a>
+        <a href="#playbook">Playbook</a>
+        <a href="#skills">Skills</a>
         <a href="#experience">Experience</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <a class="btn btn--sm nav__cv" href="pismo_sr_support_engineer_cv.html">Résumé</a>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light or dark theme">
+        <svg class="theme-dark-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="theme-light-only" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+      </button>
+      <button class="icon-btn nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false"
+        aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
     </div>
   </header>
 
   <main id="top">
-    <!-- ===== HERO / ARCADE HEADER ===== -->
-    <section class="hero" id="hero">
-      <!-- Playable Asteroids backdrop -->
-      <canvas class="hero__canvas" id="asteroids" aria-hidden="true"></canvas>
-      <div class="hero__scanlines" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <p class="hero__eyebrow">
+              <span class="status status--live">Available</span>
+              Senior Backend &amp; Platform Engineer · São Paulo · Remote
+            </p>
+            <h1 class="hero__title">I build systems that stay up, and find out <em>fast</em> when they don't.</h1>
+            <p class="hero__lead">
+              10+ years running production systems: live MMORPG servers for thousands of concurrent players,
+              cloud APIs and apps on Google Play. I trace problems across services down to the root cause, then turn
+              the fix into alerts, tooling and AI agent workflows so it stays fixed.
+            </p>
+            <div class="hero__cta">
+              <a class="btn btn--primary" href="#products">See the work</a>
+              <a class="btn" href="pismo_sr_support_engineer_cv.html">Read my résumé</a>
+              <a class="btn" href="mailto:joao_pc23@hotmail.com">Email me</a>
+            </div>
+          </div>
 
-      <!-- In-game HUD -->
-      <div class="hud" id="hud" hidden>
-        <span class="hud__score">SCORE <b id="hudScore">0</b></span>
-        <span class="hud__lives" id="hudLives">▲ ▲ ▲</span>
-        <button class="hud__exit" id="gameExit" type="button">EXIT</button>
-      </div>
+          <!-- System map: the career drawn as an architecture -->
+          <figure class="card sysmap" aria-labelledby="sysTitle">
+            <div class="sysmap__bar">
+              <span id="sysTitle">system map · what I've built</span>
+              <span class="sysmap__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <div class="sysmap__stage" id="sysStage">
+              <svg class="sysmap__wires" id="sysWires" aria-hidden="true"></svg>
 
-      <!-- Controls legend (desktop, while playing) -->
-      <div class="controls" id="controlsHint" hidden>
-        <span><kbd>◀</kbd><kbd>▶</kbd> Rotate</span>
-        <span><kbd>▲</kbd> Thrust</span>
-        <span><kbd>Space</kbd> Fire</span>
-      </div>
+              <div class="sysmap__band" tabindex="0" data-band="c-android c-web e-workers s-api d-pg"
+                data-note="<b>AI agents.</b> Claude Code wired to Supabase and Cloudflare through MCP servers, with project skills, memory and 36 architecture decision records. Used to build Puribo and Quote Feed.">
+                <b>AI agents</b> Claude Code + MCP → Supabase, Cloudflare
+              </div>
 
-      <!-- Game over overlay -->
-      <div class="gameover" id="gameOver" hidden>
-        <p class="gameover__title">GAME OVER</p>
-        <p class="gameover__score">SCORE <span id="finalScore">0</span></p>
-        <div class="gameover__actions">
-          <button class="arcade-btn" id="gameRestart" type="button">PLAY AGAIN</button>
-          <button class="arcade-btn arcade-btn--ghost" id="gameOverExit" type="button">EXIT</button>
+              <div class="sysmap__cols">
+                <div class="sysmap__col">
+                  <h4>Clients</h4>
+                  <div class="node" tabindex="0" data-node="c-android"
+                    data-note="<b>Android apps.</b> Puribo (Kotlin, Compose, offline-first Room) and Quote Feed (React + Capacitor, home-screen widget).">
+                    Android<small>Kotlin · Capacitor</small></div>
+                  <div class="node" tabindex="0" data-node="c-alexa"
+                    data-note="<b>Alexa skill.</b> Quote Feed on Echo and Echo Show: the same quote of the day as the phone widget, decided by the server.">
+                    Alexa<small>Echo Show</small></div>
+                  <div class="node" tabindex="0" data-node="c-web"
+                    data-note="<b>Web.</b> Quote Feed (React) and ZPiano (Angular PWA with SSR, MIDI input from a digital piano).">
+                    Web<small>React · Angular</small></div>
+                  <div class="node" tabindex="0" data-node="c-game"
+                    data-note="<b>Game clients.</b> Ravendawn, RavenQuest, Grand Line Adventures and The Last Magic: C++, Lua, Unity.">
+                    Game clients<small>C++ · Unity</small></div>
+                </div>
+                <div class="sysmap__col">
+                  <h4>Edge</h4>
+                  <div class="node" tabindex="0" data-node="e-workers"
+                    data-note="<b>Cloudflare Workers.</b> TypeScript APIs for Quote Feed and Puribo: auth, sync, billing, reports, per-device tokens revoked on sign-out.">
+                    CF Workers<small>TypeScript · Hono</small></div>
+                  <div class="node" tabindex="0" data-node="e-gateway"
+                    data-note="<b>C# gateway.</b> UDP networking via PurrNet for The Last Magic; tracks live users and balances load across game servers.">
+                    C# gateway<small>UDP · PurrNet</small></div>
+                  <div class="node" tabindex="0" data-node="e-firebase"
+                    data-note="<b>Serverless functions.</b> ZPiano's Firebase functions, integrating Stripe payments and Algolia search.">
+                    Firebase<small>Functions</small></div>
+                </div>
+                <div class="sysmap__col">
+                  <h4>Services</h4>
+                  <div class="node" tabindex="0" data-node="s-api"
+                    data-note="<b>Sync &amp; REST APIs.</b> Offline-first sync where the device is the source of truth; network work batched and retried in the background.">
+                    Sync &amp; APIs<small>REST · cron</small></div>
+                  <div class="node" tabindex="0" data-node="s-game"
+                    data-note="<b>Game servers.</b> Live MMORPG servers in C++ and Lua, and Unity servers. A binary protocol format cut game traffic by over 40%.">
+                    Game servers<small>C++ · Lua · Unity</small></div>
+                  <div class="node" tabindex="0" data-node="s-orch"
+                    data-note="<b>.NET 9 orchestrator.</b> Spawns, health-checks and shuts down game-server instances; REST API with RSA-signed JWTs and per-instance logs.">
+                    Orchestrator<small>.NET 9</small></div>
+                  <div class="node" tabindex="0" data-node="s-fn"
+                    data-note="<b>Functions.</b> ZPiano's serverless backend. Cut database reads, writes and function calls by nearly 67%.">
+                    Functions<small>Node.js</small></div>
+                </div>
+                <div class="sysmap__col">
+                  <h4>Data</h4>
+                  <div class="node" tabindex="0" data-node="d-pg"
+                    data-note="<b>Postgres on Supabase.</b> Row-level security on every user table; every migration ships with a pgTAP test.">
+                    Postgres<small>RLS · pgTAP</small></div>
+                  <div class="node" tabindex="0" data-node="d-redis"
+                    data-note="<b>Redis.</b> Caching, distributed data and pub/sub across game servers; the orchestrator's control channel.">
+                    Redis<small>pub/sub · cache</small></div>
+                  <div class="node" tabindex="0" data-node="d-mysql"
+                    data-note="<b>MySQL.</b> Game persistence for live MMORPGs, with request caching to remove database bottlenecks.">
+                    MySQL<small>persistence</small></div>
+                  <div class="node" tabindex="0" data-node="d-fb"
+                    data-note="<b>Firebase Realtime Database.</b> ZPiano's data, tuned to cut reads and writes by nearly 67%.">
+                    Firebase DB<small>realtime</small></div>
+                </div>
+              </div>
+
+              <div class="sysmap__band" tabindex="0" data-band="s-game s-orch d-redis d-mysql e-gateway"
+                data-note="<b>Observability.</b> OpenTelemetry to Grafana Cloud: 10 alert rules and 3 dashboards as code. Grafana error tracking cut time to fix from 3 days to 1.">
+                <b>Observability</b> OpenTelemetry → Grafana · 10 alerts · 3 dashboards
+              </div>
+            </div>
+            <figcaption class="sysmap__caption" id="sysCaption" aria-live="polite">Hover or tab through a component
+              to trace where it runs and what it delivered.</figcaption>
+          </figure>
         </div>
-      </div>
 
-      <!-- Touch controls (mobile) -->
-      <div class="touch" id="touch" hidden>
-        <div class="touch__left">
-          <button class="touch__btn" data-key="ArrowLeft" aria-label="Rotate left">◀</button>
-          <button class="touch__btn" data-key="ArrowRight" aria-label="Rotate right">▶</button>
+        <!-- Measured impact -->
+        <div class="card metrics" aria-label="Measured impact">
+          <div class="metric">
+            <div class="metric__value">10<span>+</span></div>
+            <div class="metric__label">years running production systems</div>
+          </div>
+          <div class="metric">
+            <div class="metric__value">40<span>%+</span></div>
+            <div class="metric__label">less game protocol traffic with a binary format</div>
+          </div>
+          <div class="metric">
+            <div class="metric__value">3d<span>→</span>1d</div>
+            <div class="metric__label">time to fix production errors</div>
+          </div>
+          <div class="metric">
+            <div class="metric__value">67<span>%</span></div>
+            <div class="metric__label">fewer database reads, writes and function calls</div>
+          </div>
+          <div class="metric">
+            <div class="metric__value">10<span>·</span>3</div>
+            <div class="metric__label">alert rules and dashboards defined as code</div>
+          </div>
+          <div class="metric">
+            <div class="metric__value">34</div>
+            <div class="metric__label">performance commits merged into PurrNet</div>
+          </div>
         </div>
-        <div class="touch__right">
-          <button class="touch__btn" data-key="ArrowUp" aria-label="Thrust">▲</button>
-          <button class="touch__btn touch__btn--fire" data-key="Space" aria-label="Fire">●</button>
-        </div>
-      </div>
-
-      <div class="container hero__inner" id="heroContent">
-        <p class="hero__eyebrow"><span class="hero__coin">ARCADE MODE</span> Senior Game Developer · Backend &amp;
-          Tooling</p>
-        <h1 class="hero__title">
-          I build the <span class="grad">backends, tools &amp; systems</span> with the passion of a gamer.
-        </h1>
-        <p class="hero__lead">
-          10+ years engineering MMORPG servers, real-time networking and developer tooling in
-          <strong>C++</strong>, <strong>C#</strong> and <strong>Lua</strong>. I turn heavy, high-concurrency
-          gameplay into fast, modular, scalable architecture.
-        </p>
-        <div class="hero__cta">
-          <button class="btn btn--play" id="gameStart" type="button">PLAY ASTEROIDS</button>
-          <a class="btn btn--primary" href="#games">View my games</a>
-          <a class="btn btn--ghost" href="#contact">Get in touch</a>
-        </div>
-        <ul class="hero__stats">
-          <li><strong>10+</strong><span>years shipping games</span></li>
-          <li><strong>4</strong><span>live titles contributed to</span></li>
-          <li><strong>C++ · C# · Lua</strong><span>core specialty</span></li>
-        </ul>
       </div>
     </section>
 
-    <!-- ===== GAMES ===== -->
-    <section class="section" id="games">
+    <!-- ================= PRODUCTS ================= -->
+    <section class="section" id="products">
       <div class="container">
         <header class="section__head">
-          <span class="section__kicker">01 — Portfolio</span>
-          <h2 class="section__title">Games I've worked on</h2>
-          <p class="section__sub">From live MMORPGs to an original sandbox RPG I'm building today. Focused on server
-            architecture, networking and gameplay systems.</p>
+          <span class="kicker">01 · Products</span>
+          <h2 class="section__title">Apps I designed, built and run</h2>
+          <p class="section__sub">End to end and on my own: architecture, APIs, data, releases and support. Built
+            AI-first, with me as the architect and analyst directing coding agents.</p>
         </header>
 
-        <!-- The Last Magic (featured) -->
-        <article class="game game--featured">
-          <div class="game__media">
-            <span class="badge badge--live">In development</span>
-            <img src="assets/games/thelastmagic/game-preview.png" alt="The Last Magic gameplay preview"
-              loading="lazy" />
-          </div>
-          <div class="game__body">
-            <div class="game__heading">
-              <h3>The Last Magic</h3>
-              <span class="game__role">Founder &amp; Lead Engineer · 2023 — Present</span>
+        <!-- Quote Feed -->
+        <article class="card project">
+          <div class="project__body">
+            <div class="project__head">
+              <img class="project__icon" src="assets/apps/quotefeed/icon.webp" alt="" width="44" height="44" />
+              <h3 class="project__name">Quote Feed</h3>
+              <span class="status status--live">Live on Google Play</span>
+              <p class="project__meta">Founder &amp; Engineer · 2026 — Present · Android, Web, Alexa</p>
             </div>
-            <p>
-              An original sandbox RPG where magic and adventure meet. I'm building a fast, modular and scalable
-              architecture. It began on <strong>Godot</strong> with a <strong>C++</strong> backend and
-              <strong>Lua</strong>,
-              and now runs fully on <strong>Unity (C#)</strong>, networking over <strong>UDP</strong> via
-              <strong>PurrNet</strong> (an open-source library I contribute to) into my own <strong>C# gateway</strong>,
-              with <strong>Redis</strong> keeping data synchronized in real time across servers, responsive even under
-              heavy load.
-            </p>
-            <ul class="chips">
-              <li>Unity · C#</li>
-              <li>PurrNet (UDP)</li>
-              <li>Custom C# Gateway</li>
-              <li>Redis</li>
+            <p class="project__lead">A feed of great lines from great books, tuned to the kind of reader you are.
+              Every quote names its author and the book it comes from, in five languages.</p>
+            <ul class="spec" aria-label="Quote Feed architecture">
+              <li><span>clients</span><span>React + Capacitor (Android), web, Alexa skill</span></li>
+              <li><span>edge</span><span>Cloudflare Worker (TypeScript) + cron triggers</span></li>
+              <li><span>data</span><span>Supabase Postgres via Hyperdrive · RLS</span></li>
+              <li><span>auth</span><span>guest accounts, Google, email + 2FA</span></li>
             </ul>
-            <div class="game__links">
-              <a class="link" href="https://thelastmagic.com/media" target="_blank" rel="noopener">Official site ↗</a>
+            <ul class="ticks">
+              <li>One server-decided quote of the day, kept in sync across Android widgets and Echo Show.</li>
+              <li>Per-device widget tokens, revoked the moment a reader signs out.</li>
+              <li>Library of 1,001 quotes from 264 public-domain books, each checked against its source.</li>
+              <li>Guest accounts start instantly; unfinished ones are cleaned up by an hourly cron.</li>
+            </ul>
+            <div class="project__links">
+              <a class="btn btn--primary btn--sm" href="https://play.google.com/store/apps/details?id=app.quotefeed"
+                target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5v19l10-9.5L4 2.5Zm11.5 8 2.9-2.8L6.6 1.1l8.9 9.4Zm0 3-8.9 9.4 11.8-6.6-2.9-2.8Zm4.2-4.5-2.3 2.2 2.3 2.2 2.6-1.5c.9-.5.9-1.2 0-1.7l-2.6-1.2Z" />
+                </svg>
+                Google Play</a>
+              <a class="btn btn--sm" href="https://quotefeed.app" target="_blank" rel="noopener">quotefeed.app ↗</a>
+              <a class="btn btn--sm" href="https://youtu.be/9kWhV1FwA_s" target="_blank" rel="noopener">Film on
+                YouTube ↗</a>
             </div>
-
-            <div class="gallery" id="tlm-gallery">
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/1.png"><img
-                  src="assets/games/thelastmagic/1.png" alt="The Last Magic screenshot 1" loading="lazy" /></button>
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/2.png"><img
-                  src="assets/games/thelastmagic/2.png" alt="The Last Magic screenshot 2" loading="lazy" /></button>
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/3.png"><img
-                  src="assets/games/thelastmagic/3.png" alt="The Last Magic screenshot 3" loading="lazy" /></button>
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/4.png"><img
-                  src="assets/games/thelastmagic/4.png" alt="The Last Magic screenshot 4" loading="lazy" /></button>
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/5.png"><img
-                  src="assets/games/thelastmagic/5.png" alt="The Last Magic screenshot 5" loading="lazy" /></button>
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/6.png"><img
-                  src="assets/games/thelastmagic/6.png" alt="The Last Magic screenshot 6" loading="lazy" /></button>
-              <button class="gallery__thumb" data-full="assets/games/thelastmagic/7.png"><img
-                  src="assets/games/thelastmagic/7.png" alt="The Last Magic screenshot 7" loading="lazy" /></button>
+          </div>
+          <div class="project__media">
+            <button class="yt" type="button" data-yt="9kWhV1FwA_s" aria-label="Play the Quote Feed film">
+              <img src="https://i.ytimg.com/vi/9kWhV1FwA_s/maxresdefault.jpg" alt="Quote Feed film thumbnail"
+                loading="lazy" />
+              <span class="yt__play"><span>Watch the 34-second film</span></span>
+            </button>
+            <div class="phones" data-lb>
+              <button type="button" data-full="assets/apps/quotefeed/phone-1.webp"><img
+                  src="assets/apps/quotefeed/phone-1.webp" alt="Quote Feed screen 1" loading="lazy" /></button>
+              <button type="button" data-full="assets/apps/quotefeed/phone-2.webp"><img
+                  src="assets/apps/quotefeed/phone-2.webp" alt="Quote Feed screen 2" loading="lazy" /></button>
+              <button type="button" data-full="assets/apps/quotefeed/phone-3.webp"><img
+                  src="assets/apps/quotefeed/phone-3.webp" alt="Quote Feed screen 3" loading="lazy" /></button>
+              <button type="button" data-full="assets/apps/quotefeed/phone-4.webp"><img
+                  src="assets/apps/quotefeed/phone-4.webp" alt="Quote Feed screen 4" loading="lazy" /></button>
             </div>
           </div>
         </article>
 
-        <!-- Two-up grid: Ravendawn + Grand Line -->
-        <div class="game-grid">
-          <article class="game game--card">
-            <button class="game__media game__media--video" data-video="shuULlsl6G8"
-              aria-label="Play Ravendawn / RavenQuest trailer">
-              <img src="assets/games/ravendawn/cover.jpg" alt="Ravendawn / RavenQuest" loading="lazy" />
-              <span class="play" aria-hidden="true"></span>
+        <!-- Puribo -->
+        <article class="card project project--flip">
+          <div class="project__body">
+            <div class="project__head">
+              <img class="project__icon" src="assets/apps/puribo/icon.webp" alt="" width="44" height="44" />
+              <h3 class="project__name">Puribo</h3>
+              <span class="status status--testing">Closed testing</span>
+              <p class="project__meta">Founder &amp; Engineer · 2026 — Present · Android, iOS port</p>
+            </div>
+            <p class="project__lead">A self-care companion for Android: Jelli, a little jelly buddy who floats over
+              your other apps and helps with habits, water, focus and calm.</p>
+            <ul class="spec" aria-label="Puribo architecture">
+              <li><span>client</span><span>Kotlin + Compose, multi-module, overlay window</span></li>
+              <li><span>edge</span><span>Cloudflare Worker (TypeScript, Hono)</span></li>
+              <li><span>data</span><span>Room on device · Supabase Postgres · RLS</span></li>
+              <li><span>sync</span><span>offline-first, batched through WorkManager</span></li>
+            </ul>
+            <ul class="ticks">
+              <li>Built AI-first: I split the work, set guardrails and review every agent change before it ships.</li>
+              <li>36 architecture decision records covering data, sync, security and releases.</li>
+              <li>121 commits and 6 Google Play builds in 4 weeks, in 6 languages, plus an iOS port.</li>
+              <li>Every database migration ships with a pgTAP test; RLS on every user table.</li>
+            </ul>
+            <div class="project__links">
+              <span class="btn btn--sm" aria-disabled="true">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M4 2.5v19l10-9.5L4 2.5Zm11.5 8 2.9-2.8L6.6 1.1l8.9 9.4Zm0 3-8.9 9.4 11.8-6.6-2.9-2.8Zm4.2-4.5-2.3 2.2 2.3 2.2 2.6-1.5c.9-.5.9-1.2 0-1.7l-2.6-1.2Z" />
+                </svg>
+                Google Play · coming soon</span>
+              <a class="btn btn--primary btn--sm" href="https://puribo.app" target="_blank" rel="noopener">puribo.app ↗</a>
+              <a class="btn btn--sm" href="https://youtu.be/rgYJukzdBPY" target="_blank" rel="noopener">Film on
+                YouTube ↗</a>
+            </div>
+          </div>
+          <div class="project__media">
+            <button class="yt" type="button" data-yt="rgYJukzdBPY" aria-label="Play the Puribo film">
+              <img src="https://i.ytimg.com/vi/rgYJukzdBPY/maxresdefault.jpg" alt="Puribo film thumbnail"
+                loading="lazy" />
+              <span class="yt__play"><span>Meet Jelli</span></span>
+            </button>
+            <div class="phones" data-lb>
+              <button type="button" data-full="assets/apps/puribo/phone-1.webp"><img src="assets/apps/puribo/phone-1.webp"
+                  alt="Puribo screen 1" loading="lazy" /></button>
+              <button type="button" data-full="assets/apps/puribo/phone-2.webp"><img src="assets/apps/puribo/phone-2.webp"
+                  alt="Puribo screen 2" loading="lazy" /></button>
+              <button type="button" data-full="assets/apps/puribo/phone-3.webp"><img src="assets/apps/puribo/phone-3.webp"
+                  alt="Puribo screen 3" loading="lazy" /></button>
+              <button type="button" data-full="assets/apps/puribo/phone-4.webp"><img src="assets/apps/puribo/phone-4.webp"
+                  alt="Puribo screen 4" loading="lazy" /></button>
+            </div>
+          </div>
+        </article>
+
+        <!-- ZPiano -->
+        <article class="card project">
+          <div class="project__body">
+            <div class="project__head">
+              <span class="project__icon project__icon--glyph" aria-hidden="true">Z</span>
+              <h3 class="project__name">ZPiano</h3>
+              <span class="status status--archived">Sunset</span>
+              <p class="project__meta">Founder · 2020 — 2022 · Web PWA</p>
+            </div>
+            <p class="project__lead">A smarter way to practise piano: plug a digital piano in over MIDI and get
+              instant feedback on every note, with suggestions for which finger to use.</p>
+            <ul class="spec" aria-label="ZPiano architecture">
+              <li><span>client</span><span>Angular + Ionic PWA, SSR, offline support</span></li>
+              <li><span>backend</span><span>Firebase functions (Node.js), serverless</span></li>
+              <li><span>data</span><span>Firebase Realtime Database</span></li>
+              <li><span>vendors</span><span>Stripe payments · Algolia search</span></li>
+            </ul>
+            <ul class="ticks">
+              <li>Cut database reads, writes and function calls by nearly 67%, lowering operating cost.</li>
+              <li>CI/CD with GitHub Actions and end-to-end tests with Cypress.</li>
+              <li>SEO through server-side rendering with Angular Universal.</li>
+            </ul>
+          </div>
+          <div class="project__media">
+            <div class="keys" role="img"
+              aria-label="Illustration of a piano keyboard with highlighted keys and finger numbers">
+              <div class="keys__screen">
+                <div><span>MIDI · Digital piano connected</span><b>● Right note · finger 3</b></div>
+                <div class="keys__staff"><i style="left:12%;top:18px"></i><i style="left:30%;top:12px"></i><i
+                    style="left:48%;top:6px"></i><i style="left:66%;top:12px"></i><i style="left:84%;top:18px"></i>
+                </div>
+              </div>
+              <div class="keys__row" aria-hidden="true">
+                <i class="on" data-f="1"></i><i></i><i class="on" data-f="3"></i><i></i><i class="on" data-f="5"></i><i></i><i></i>
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                <b style="left:5.1%"></b><b style="left:12.2%"></b><b style="left:26.5%"></b><b style="left:33.6%"></b>
+                <b style="left:40.7%"></b><b style="left:55%"></b><b style="left:62.1%"></b><b style="left:76.4%"></b>
+                <b style="left:83.5%"></b><b style="left:90.6%"></b>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= GAMES ================= -->
+    <section class="section" id="games">
+      <div class="container">
+        <header class="section__head">
+          <span class="kicker">02 · Games &amp; platforms</span>
+          <h2 class="section__title">Real-time systems under real load</h2>
+          <p class="section__sub">Live MMORPGs where latency and reliability are felt by every player, and the
+            servers, orchestration and telemetry behind them.</p>
+        </header>
+
+        <div class="games">
+          <!-- The Last Magic -->
+          <article class="card game game--wide">
+            <div class="game__hero">
+              <img src="assets/games/thelastmagic/game-preview.png" alt="The Last Magic gameplay" loading="lazy" />
+              <div class="gallery" data-lb>
+                <button type="button" data-full="assets/games/thelastmagic/1.png"><img
+                    src="assets/games/thelastmagic/1.png" alt="The Last Magic screenshot 1" loading="lazy" /></button>
+                <button type="button" data-full="assets/games/thelastmagic/2.png"><img
+                    src="assets/games/thelastmagic/2.png" alt="The Last Magic screenshot 2" loading="lazy" /></button>
+                <button type="button" data-full="assets/games/thelastmagic/3.png"><img
+                    src="assets/games/thelastmagic/3.png" alt="The Last Magic screenshot 3" loading="lazy" /></button>
+                <button type="button" data-full="assets/games/thelastmagic/4.png"><img
+                    src="assets/games/thelastmagic/4.png" alt="The Last Magic screenshot 4" loading="lazy" /></button>
+                <button type="button" data-full="assets/games/thelastmagic/5.png"><img
+                    src="assets/games/thelastmagic/5.png" alt="The Last Magic screenshot 5" loading="lazy" /></button>
+                <button type="button" data-full="assets/games/thelastmagic/6.png"><img
+                    src="assets/games/thelastmagic/6.png" alt="The Last Magic screenshot 6" loading="lazy" /></button>
+                <button type="button" data-full="assets/games/thelastmagic/7.png"><img
+                    src="assets/games/thelastmagic/7.png" alt="The Last Magic screenshot 7" loading="lazy" /></button>
+              </div>
+            </div>
+            <div class="game__body">
+              <div class="game__title">
+                <h3>The Last Magic</h3>
+                <span class="status status--paused">Paused</span>
+              </div>
+              <p class="game__meta">Founder &amp; Lead Engineer · Nov 2023 — Paused</p>
+              <p>An original online sandbox RPG built end to end, from the C++ and Unity game servers to the
+                orchestration and observability around them.</p>
+              <ul class="ticks">
+                <li>.NET 9 orchestrator that spawns, health-checks and shuts down game-server instances over Redis
+                  pub/sub, with a REST API and RSA-signed JWTs.</li>
+                <li>Telemetry every 10 s (tick time, DB timings, GC, memory, players) exported over OpenTelemetry to
+                  Grafana Cloud.</li>
+                <li>10 alert rules and 3 dashboards as code: crashes, slow spawns and DB queries, Redis disconnects,
+                  failed player saves.</li>
+                <li>Custom C# gateway over UDP via PurrNet; 34 performance commits merged upstream.</li>
+              </ul>
+              <ul class="chips">
+                <li>C# / .NET</li>
+                <li>C++</li>
+                <li>Unity</li>
+                <li>Redis</li>
+                <li>OpenTelemetry</li>
+                <li>Grafana</li>
+              </ul>
+              <div class="project__links">
+                <a class="btn btn--sm" href="https://thelastmagic.com/media" target="_blank" rel="noopener">Official
+                  site ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Ravendawn -->
+          <article class="card game">
+            <button class="yt" type="button" data-yt="shuULlsl6G8" aria-label="Play the Ravendawn trailer">
+              <img src="assets/games/ravendawn/cover.jpg" alt="Ravendawn" loading="lazy" />
+              <span class="yt__play"><span>Launch trailer</span></span>
             </button>
             <div class="game__body">
-              <div class="game__heading">
+              <div class="game__title">
                 <h3>Ravendawn / RavenQuest</h3>
-                <span class="game__role">Senior Software Engineer · Tavernlight Games · 2022 — 2023</span>
+                <span class="status status--shipped">Shipped</span>
               </div>
-              <p>
-                Contributed to both client and server for these live MMORPGs. Integrated <strong>Redis</strong> for
-                caching and distributed data, reworked data structures to kill bottlenecks, improved network
-                efficiency, and shipped new gameplay and UI/UX features.
-              </p>
+              <p class="game__meta">Senior Software Engineer · Tavernlight Games · 2022 — 2023</p>
+              <p>Client and server engineering on live MMORPGs played by thousands of concurrent players.</p>
+              <ul class="ticks">
+                <li>Designed a binary format for the client–server protocol, cutting overall game traffic by over 40%.
+                </li>
+                <li>Redis for caching and distributed data; reworked core data structures to remove bottlenecks.</li>
+              </ul>
               <ul class="chips">
                 <li>C++</li>
                 <li>Lua</li>
                 <li>Redis</li>
                 <li>MySQL</li>
-                <li>Networking</li>
               </ul>
             </div>
           </article>
 
-          <article class="game game--card">
-            <button class="game__media game__media--video" data-video="isOuPakU_o4"
-              aria-label="Play Grand Line Adventures trailer">
+          <!-- Grand Line -->
+          <article class="card game">
+            <button class="yt" type="button" data-yt="isOuPakU_o4" aria-label="Play the Grand Line Adventures trailer">
               <img src="assets/games/grandline/cover.jpg" alt="Grand Line Adventures" loading="lazy" />
-              <span class="play" aria-hidden="true"></span>
+              <span class="yt__play"><span>Update trailer</span></span>
             </button>
             <div class="game__body">
-              <div class="game__heading">
+              <div class="game__title">
                 <h3>Grand Line Adventures</h3>
-                <span class="game__role">Full Stack Engineer · Wingeon Game Studios · 2018 — 2021</span>
+                <span class="status status--shipped">Shipped</span>
               </div>
-              <p>
-                Built scalable game systems, tournaments, alliances, in-game events and chat all across multiple
-                servers, with distributed
-                <strong>Redis + Lua</strong> real-time sync. Cut bandwidth by refining client-server comms, designed
-                <strong>MySQL</strong> schemas, and tracked live analytics with <strong>Grafana</strong>.
-              </p>
+              <p class="game__meta">Full Stack Engineer · Wingeon Game Studios · 2018 — 2021</p>
+              <p>Distributed gameplay systems for a live MMORPG running across multiple servers.</p>
+              <ul class="ticks">
+                <li>Tracked live production errors with Grafana, cutting time to fix from 3 days to 1.</li>
+                <li>Tournaments, alliances, events and chat across servers, synced in real time with Redis and Lua.</li>
+              </ul>
               <ul class="chips">
                 <li>C++</li>
                 <li>Lua</li>
                 <li>Redis</li>
-                <li>MySQL</li>
                 <li>Grafana</li>
               </ul>
             </div>
           </article>
-        </div>
 
-        <!-- Slotrium (passion project) -->
-        <article class="game game--featured game--reverse">
-          <div class="game__media game__media--player">
-            <span class="badge badge--proto">Prototype</span>
-            <video class="game__video" muted loop playsinline preload="metadata" controls
-              aria-label="Slotrium gameplay preview">
-              <source src="assets/games/slotrium/slotrium.webm" type="video/webm" />
-              <source src="assets/games/slotrium/slotrium.mp4" type="video/mp4" />
-            </video>
-          </div>
-          <div class="game__body">
-            <div class="game__heading">
-              <h3>Slotrium</h3>
-              <span class="game__role">Solo Passion Project · Godot · C# · 2024</span>
+          <!-- Slotrium -->
+          <article class="card game game--wide">
+            <div class="game__hero">
+              <video muted loop playsinline preload="metadata" controls data-autoplay
+                aria-label="Slotrium gameplay preview">
+                <source src="assets/games/slotrium/slotrium.webm" type="video/webm" />
+                <source src="assets/games/slotrium/slotrium.mp4" type="video/mp4" />
+              </video>
             </div>
-            <p>
-              A <strong>roguelike slot-machine RPG</strong> built solo in <strong>Godot</strong> with
-              <strong>C#</strong> every spin is a turn. Reel results trigger synergistic symbol effects, and
-              between rounds players draft new symbols, relics and modifiers to build runs that snowball, in the
-              spirit of the deck-building roguelike wave (think <em>Luck be a Landlord</em> / <em>Balatro</em>).
-            </p>
-            <p>
-              The most challenging part was the <strong>systems design</strong>. I built a flexible, data-driven system
-              for game mechanics, rewards, progression, and events that made it easy to add new content without changing
-              the core code. Although the project was never released, it was my deepest exploration of game design and
-              progression systems.
-            </p>
-            <ul class="chips">
-              <li>Godot</li>
-              <li>C#</li>
-              <li>Roguelike systems</li>
-              <li>Procedural RNG</li>
-              <li>Data-driven design</li>
-              <li>Game design</li>
-            </ul>
-          </div>
-        </article>
+            <div class="game__body">
+              <div class="game__title">
+                <h3>Slotrium</h3>
+                <span class="status status--proto">Prototype</span>
+              </div>
+              <p class="game__meta">Solo project · Godot · C# · 2024</p>
+              <p>A roguelike slot-machine RPG where every spin is a turn. The hard part was the systems design: a
+                data-driven model for mechanics, rewards, progression and events, so new content never touched the
+                core code.</p>
+              <ul class="chips">
+                <li>Godot</li>
+                <li>C#</li>
+                <li>Data-driven design</li>
+                <li>Procedural RNG</li>
+              </ul>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ===== STACK ===== -->
-    <section class="section section--alt" id="stack">
+    <!-- ================= PLAYBOOK ================= -->
+    <section class="section" id="playbook">
       <div class="container">
         <header class="section__head">
-          <span class="section__kicker">02 — Toolbox</span>
-          <h2 class="section__title">Stack &amp; specialties</h2>
-          <p class="section__sub">My center of gravity is server-side: backend engines, real-time networking, data and
-            the tooling that keeps a game studio moving.</p>
+          <span class="kicker">03 · How I work</span>
+          <h2 class="section__title">My incident playbook</h2>
+          <p class="section__sub">The loop I run on every production problem, from the first alert to making sure it
+            never comes back. Each step has a real example behind it.</p>
         </header>
+        <ol class="card playbook">
+          <li class="step">
+            <span class="step__n">01 · DETECT</span>
+            <h3>Know before users do</h3>
+            <p>Alerts and dashboards live in the repo, reviewed like code, and cover the slow paths, not just the
+              crashes.</p>
+            <p class="step__proof"><b>10 alert rules · 3 dashboards</b> as code for game servers and the orchestrator.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step__n">02 · TRIAGE</span>
+            <h3>Read the whole path</h3>
+            <p>Logs, metrics and the request's route across client, gateway, services and database, before guessing.
+            </p>
+            <p class="step__proof"><b>Per-instance logs</b> and telemetry every 10 s across the server fleet.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">03 · ROOT CAUSE</span>
+            <h3>Prove it, don't assume it</h3>
+            <p>Reproduce the failure and capture it in a regression test that fails without the fix.</p>
+            <p class="step__proof"><b>Two crash classes</b> traced to a queue changed mid-iteration and A* allocations.
+            </p>
+          </li>
+          <li class="step">
+            <span class="step__n">04 · FIX</span>
+            <h3>Smallest safe change</h3>
+            <p>Ship the fix behind tests and a staged release, then confirm in production that the signal is gone.</p>
+            <p class="step__proof"><b>6 Play builds in 4 weeks</b> through internal and closed testing tracks.</p>
+          </li>
+          <li class="step">
+            <span class="step__n">05 · PREVENT</span>
+            <h3>Make it stay fixed</h3>
+            <p>Turn what we learned into an alert, a decision record, a tool or an agent workflow.</p>
+            <p class="step__proof"><b>3 days → 1 day</b> time to fix after adding Grafana error tracking.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-        <div class="stack-grid">
-          <div class="stack-card stack-card--wide">
-            <h3>⚙️ Backend &amp; Game Servers</h3>
-            <p>High-performance, event-driven game servers and gameplay systems.</p>
-            <ul class="chips chips--lg">
-              <li>C++</li>
-              <li>Lua</li>
-              <li>C#</li>
-              <li>Event-driven architecture</li>
-              <li>Modular &amp; scalable design</li>
-              <li>Game AI behaviors</li>
-            </ul>
-          </div>
-
-          <div class="stack-card">
-            <h3>🌐 Networking &amp; Real-time</h3>
-            <p>Low-bandwidth, high-concurrency multiplayer.</p>
+    <!-- ================= SKILLS ================= -->
+    <section class="section" id="skills">
+      <div class="container">
+        <header class="section__head">
+          <span class="kicker">04 · Capabilities</span>
+          <h2 class="section__title">What I bring to a platform team</h2>
+        </header>
+        <div class="skills">
+          <article class="card skill">
+            <div class="skill__top">
+              <h3>Distributed systems &amp; APIs</h3><span class="skill__lvl">core</span>
+            </div>
+            <div class="meter"><i style="--v:92%"></i></div>
+            <p>Service-to-service communication, REST APIs, real-time sync, protocol design and integrations with
+              third parties.</p>
             <ul class="chips">
-              <li>TCP</li>
+              <li>REST</li>
+              <li>UDP / TCP</li>
               <li>Redis pub/sub</li>
-              <li>Distributed sync</li>
-              <li>Caching</li>
+              <li>Webhooks</li>
+              <li>Stripe</li>
             </ul>
-          </div>
-
-          <div class="stack-card">
-            <h3>🗄️ Data &amp; Persistence</h3>
-            <p>Schemas and stores tuned for game workloads.</p>
+          </article>
+          <article class="card skill">
+            <div class="skill__top">
+              <h3>Incident analysis &amp; RCA</h3><span class="skill__lvl">core</span>
+            </div>
+            <div class="meter"><i style="--v:90%"></i></div>
+            <p>Debugging across client, server and database; reproducing failures; clear written findings for the
+              engineers who own the code.</p>
             <ul class="chips">
-              <li>MySQL</li>
-              <li>Redis</li>
-              <li>Query optimization</li>
+              <li>Log analysis</li>
+              <li>Profiling (Tracy)</li>
+              <li>gdb</li>
+              <li>Regression tests</li>
             </ul>
-          </div>
-
-          <div class="stack-card">
-            <h3>🛠️ Tooling &amp; DevOps</h3>
-            <p>Pipelines, analytics and automation for fast iteration.</p>
+          </article>
+          <article class="card skill">
+            <div class="skill__top">
+              <h3>Observability</h3><span class="skill__lvl">strong</span>
+            </div>
+            <div class="meter"><i style="--v:88%"></i></div>
+            <p>Metrics, logs and alerting designed around the questions you'll ask during an incident.</p>
             <ul class="chips">
-              <li>GitHub</li>
-              <li>GitHub Actions (CI/CD)</li>
+              <li>OpenTelemetry</li>
               <li>Grafana</li>
-              <li>Trello / Monday</li>
+              <li>Alerts as code</li>
+              <li>Structured logs</li>
             </ul>
-          </div>
-
-          <div class="stack-card">
-            <h3>🤖 AI &amp; Automation</h3>
-            <p>AI-powered tools that accelerate development and reduce bottlenecks.</p>
+          </article>
+          <article class="card skill">
+            <div class="skill__top">
+              <h3>Cloud &amp; data</h3><span class="skill__lvl">strong</span>
+            </div>
+            <div class="meter"><i style="--v:84%"></i></div>
+            <p>Serverless and edge runtimes, Postgres with row-level security, caching, migrations with tests and
+              staged releases.</p>
             <ul class="chips">
-              <li>AI dev tooling</li>
-              <li>Rapid prototyping</li>
-              <li>Workflow optimization</li>
-              <li>Python</li>
-            </ul>
-          </div>
-
-          <div class="stack-card">
-            <h3>🎮 Engines &amp; Web</h3>
-            <p>Client-side and full-stack when a project needs it.</p>
-            <ul class="chips">
-              <li>Godot</li>
-              <li>Unity</li>
-              <li>TypeScript</li>
-              <li>Angular</li>
+              <li>Cloudflare Workers</li>
+              <li>Supabase / Postgres</li>
+              <li>Redis</li>
+              <li>MySQL</li>
               <li>Firebase</li>
             </ul>
-          </div>
+          </article>
+          <article class="card skill">
+            <div class="skill__top">
+              <h3>Automation &amp; AI agents</h3><span class="skill__lvl">core</span>
+            </div>
+            <div class="meter"><i style="--v:92%"></i></div>
+            <p>Agent workflows that do the repetitive part of delivery and investigation, with guardrails and review.
+            </p>
+            <ul class="chips">
+              <li>Claude Code</li>
+              <li>MCP servers</li>
+              <li>GitHub Actions</li>
+              <li>Python</li>
+            </ul>
+          </article>
+          <article class="card skill skill--note">
+            <div class="skill__top">
+              <h3>Languages</h3><span class="skill__lvl">daily</span>
+            </div>
+            <p>C# / .NET, C++, TypeScript, Lua, Kotlin and Python. English and Portuguese at work.</p>
+            <ul class="chips">
+              <li>C#</li>
+              <li>C++</li>
+              <li>TypeScript</li>
+              <li>Lua</li>
+              <li>Kotlin</li>
+              <li>Python</li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===== EXPERIENCE ===== -->
+    <!-- ================= EXPERIENCE ================= -->
     <section class="section" id="experience">
       <div class="container">
         <header class="section__head">
-          <span class="section__kicker">03 — Track record</span>
+          <span class="kicker">05 · Track record</span>
           <h2 class="section__title">Experience</h2>
         </header>
-
         <ol class="timeline">
-          <li class="timeline__item">
-            <div class="timeline__when">Feb 2025 — Present</div>
-            <div class="timeline__what">
-              <h3>Senior AI Software Engineer</h3>
-              <span class="timeline__org">Turing</span>
-              <p>Designing AI-powered tools that accelerate game development, training systems and production workflows,
-                automation, rapid prototyping and data-driven processes.</p>
+          <li class="role">
+            <span class="role__when">Oct 2026 — Present</span>
+            <div>
+              <div class="role__title">
+                <h3>Founder &amp; Engineer</h3><span class="role__org">Puribo &amp; Quote Feed</span>
+              </div>
+              <p>Two consumer apps built AI-first: Cloudflare Workers, Supabase Postgres and Android clients, released
+                through Google Play.</p>
             </div>
           </li>
-          <li class="timeline__item">
-            <div class="timeline__when">Nov 2023 — Present</div>
-            <div class="timeline__what">
-              <h3>Founder &amp; Senior Game Developer</h3>
-              <span class="timeline__org">The Last Magic (Self-employed)</span>
-              <p>Building an original sandbox RPG: fully on Unity (C#) with PurrNet over UDP into a custom C# gateway
-                and Redis sync. Started on Godot with a C++/Lua backend.</p>
+          <li class="role">
+            <span class="role__when">Feb 2025 — Present</span>
+            <div>
+              <div class="role__title">
+                <h3>Senior AI Software Engineer</h3><span class="role__org">Turing</span>
+              </div>
+              <p>Building and evaluating AI tooling for software and game-development workflows: reviewing
+                AI-generated changes against real codebases and validating them with regression tests.</p>
             </div>
           </li>
-          <li class="timeline__item">
-            <div class="timeline__when">Mar 2022 — Nov 2023</div>
-            <div class="timeline__what">
-              <h3>Senior Software Engineer</h3>
-              <span class="timeline__org">Tavernlight Games — Ravendawn / RavenQuest</span>
-              <p>Client &amp; server work on live MMORPGs. Redis caching, data-structure optimization, network
-                efficiency and new gameplay/UI features.</p>
+          <li class="role">
+            <span class="role__when">Nov 2023 — Paused</span>
+            <div>
+              <div class="role__title">
+                <h3>Founder &amp; Lead Engineer</h3><span class="role__org">The Last Magic</span>
+              </div>
+              <p>.NET orchestrator, C# gateway over UDP, OpenTelemetry to Grafana with 10 alerts and 3 dashboards as
+                code.</p>
             </div>
           </li>
-          <li class="timeline__item">
-            <div class="timeline__when">Jan 2018 — Jul 2021</div>
-            <div class="timeline__what">
-              <h3>Full Stack Engineer</h3>
-              <span class="timeline__org">Wingeon Game Studios — Grand Line Adventures</span>
-              <p>Scalable game systems, distributed Redis/Lua sync, MySQL design, Grafana analytics. Led a small team
-                with Agile workflows.</p>
+          <li class="role">
+            <span class="role__when">Mar 2022 — Nov 2023</span>
+            <div>
+              <div class="role__title">
+                <h3>Senior Software Engineer</h3><span class="role__org">Tavernlight Games</span>
+              </div>
+              <p>Ravendawn and RavenQuest: binary protocol format cutting game traffic by over 40%, Redis caching and
+                live-issue investigation.</p>
             </div>
           </li>
-          <li class="timeline__item">
-            <div class="timeline__when">Apr 2020 — Mar 2022</div>
-            <div class="timeline__what">
-              <h3>Founder</h3>
-              <span class="timeline__org">ZPiano</span>
-              <p>Modular web app (Angular, Ionic, Firebase) with serverless functions, Stripe/Algolia integration, PWA +
-                SSR and CI/CD via GitHub Actions.</p>
+          <li class="role">
+            <span class="role__when">Apr 2020 — Mar 2022</span>
+            <div>
+              <div class="role__title">
+                <h3>Founder</h3><span class="role__org">ZPiano</span>
+              </div>
+              <p>Serverless PWA with Stripe and Algolia; cut Firebase reads, writes and function calls by nearly 67%.
+              </p>
             </div>
           </li>
-          <li class="timeline__item">
-            <div class="timeline__when">2016</div>
-            <div class="timeline__what">
-              <h3>Unity Developer (Intern)</h3>
-              <span class="timeline__org">PlayWest — Bristol, UK</span>
-              <p>Built a Unity/C# Android prototype for the RNLI to locate the nearest available volunteers during
-                emergencies.</p>
+          <li class="role">
+            <span class="role__when">Jan 2018 — Jul 2021</span>
+            <div>
+              <div class="role__title">
+                <h3>Full Stack Engineer</h3><span class="role__org">Wingeon Game Studios</span>
+              </div>
+              <p>Grand Line Adventures: distributed game systems across servers; Grafana error tracking cut time to fix
+                from 3 days to 1; led a small team.</p>
+            </div>
+          </li>
+          <li class="role">
+            <span class="role__when">2016 · Bristol, UK</span>
+            <div>
+              <div class="role__title">
+                <h3>Unity Developer (Intern)</h3><span class="role__org">PlayWest</span>
+              </div>
+              <p>Android prototype for the RNLI to locate the nearest available volunteers during emergencies.</p>
             </div>
           </li>
         </ol>
-
-        <p class="edu">
-          🎓 <strong>B.E. Computer Engineering</strong>, Universidade Federal de São Carlos (UFSCar) ·
-          Computer Games &amp; Programming, University of the West of England.
-        </p>
+        <p class="edu"><strong>B.E. Computer Engineering</strong>, Universidade Federal de São Carlos (UFSCar) ·
+          Computer Games &amp; Programming, University of the West of England, Bristol.</p>
       </div>
     </section>
 
-    <!-- ===== CONTACT ===== -->
-    <section class="section section--alt" id="contact">
-      <div class="container contact">
-        <span class="section__kicker">04 — Say hello</span>
-        <h2 class="section__title">Let's build something</h2>
-        <p class="section__sub">Open to senior game backend, tooling and AI engineering work. Based in São Paulo, Brazil
-          — working globally.</p>
+    <!-- ================= CONTACT ================= -->
+    <section class="container" id="contact">
+      <div class="card contact">
+        <div>
+          <span class="kicker">06 · Contact</span>
+          <h2>Let's keep your platform healthy.</h2>
+          <p>Open to senior backend, platform, support engineering and SRE roles. Based in São Paulo, working remotely
+            with teams worldwide.</p>
+        </div>
         <div class="contact__links">
-          <a class="btn btn--primary" href="mailto:joao_pc23@hotmail.com">Email me</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/joaopasqualini-costa-9908051a0" target="_blank"
-            rel="noopener">LinkedIn</a>
-          <a class="btn btn--ghost" href="https://github.com/conde2" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn--primary" href="mailto:joao_pc23@hotmail.com">Email <span>joao_pc23@hotmail.com</span></a>
+          <a class="btn" href="https://www.linkedin.com/in/joao-pasqualini-costa-9908051a0/" target="_blank"
+            rel="noopener">LinkedIn <span>↗</span></a>
+          <a class="btn" href="https://github.com/conde2" target="_blank" rel="noopener">GitHub <span>@conde2 ↗</span></a>
+          <a class="btn" href="pismo_sr_support_engineer_cv.html">Résumé <span>EN · PT</span></a>
         </div>
       </div>
     </section>
@@ -445,30 +772,19 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© <span id="year"></span> Joao Pasqualini Costa</span>
-      <span>Built with C++ energy &amp; plain HTML/CSS.</span>
+      <span>status: all systems operational · plain HTML, CSS &amp; JS</span>
     </div>
   </footer>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <button class="lightbox__close" id="lightboxClose" aria-label="Close">×</button>
-    <button class="lightbox__nav lightbox__nav--prev" id="lightboxPrev" aria-label="Previous">‹</button>
-    <img class="lightbox__img" id="lightboxImg" alt="" />
-    <button class="lightbox__nav lightbox__nav--next" id="lightboxNext" aria-label="Next">›</button>
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image viewer">
+    <button class="lightbox__close" id="lightboxClose" type="button" aria-label="Close">×</button>
+    <button class="lightbox__prev" id="lightboxPrev" type="button" aria-label="Previous image">‹</button>
+    <img id="lightboxImg" alt="" />
+    <button class="lightbox__next" id="lightboxNext" type="button" aria-label="Next image">›</button>
   </div>
 
-  <!-- Video modal -->
-  <div class="videobox" id="videobox" aria-hidden="true">
-    <button class="lightbox__close" id="videoClose" aria-label="Close">×</button>
-    <div class="videobox__frame">
-      <iframe id="videoFrame" title="Trailer"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-        allowfullscreen></iframe>
-    </div>
-  </div>
-
-  <script src="asteroids.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=2"></script>
 </body>
 
 </html>
